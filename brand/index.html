@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NaamRoshan Brand Kit</title>
+<meta name="claude:search" content="Brand guidelines page for NaamRoshan, an AI search visibility service. Shows the diya logo system, night and day colour palettes, type rules, the AI answer card component, particle motion rules, social media templates and voice guidance. A style guide or brand book with an animated particle hero.">
+<meta name="description" content="NaamRoshan brand kit: logo, colour, type, components, motion and social templates.">
+<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Instrument+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:var(--font-sans);font-size:var(--fs-16);line-height:1.6;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img,svg,canvas{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:4px}
+.night :focus-visible{outline-color:var(--glow)}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.acc{font-family:var(--font-serif);font-style:italic;font-weight:500;letter-spacing:-.01em}
+.eyebrow{font-size:var(--fs-14);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)}
+.night .eyebrow{color:var(--cream-muted)}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.1}
+h2{font-size:clamp(2rem,4.5vw,3.25rem);margin:.35em 0 .4em}
+h3{font-size:var(--fs-22);margin-bottom:.4em}
+p{max-width:66ch}
+.lead{font-size:var(--fs-18);color:var(--ink-muted)}
+.night .lead{color:var(--cream-muted)}
+section{padding:var(--s9) 0}
+@media (max-width:700px){section{padding:var(--s8) 0}}
+.night{background:var(--night);color:var(--cream)}
+.night .acc{color:var(--glow)}
+.day .acc{color:var(--teal)}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:var(--night);border-bottom:1px solid var(--night-line);color:var(--cream)}
+.bar .wrap{display:flex;align-items:center;gap:24px;height:60px}
+.bar img{height:30px;width:auto}
+.bar nav{display:flex;gap:18px;margin-left:auto;font-size:var(--fs-14);overflow-x:auto;scrollbar-width:none}
+.bar nav a{text-decoration:none;color:var(--cream-muted);white-space:nowrap;padding:8px 0}
+.bar nav a:hover{color:var(--cream)}
+@media (max-width:640px){.bar nav{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 60px);display:grid;align-items:end;overflow:hidden;padding:0}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .copy{position:relative;padding:var(--s9) 0 var(--s8);pointer-events:none}
+.hero h1{font-size:var(--fs-display);max-width:12ch}
+.hero .lead{margin-top:var(--s4);max-width:46ch}
+.hero .status{position:absolute;top:24px;right:20px;font:500 var(--fs-14)/1 var(--font-sans);color:var(--cream-muted);font-variant-numeric:tabular-nums;display:flex;gap:10px;align-items:center}
+.hero .status i{width:8px;height:8px;border-radius:50%;background:var(--glow);box-shadow:var(--glow-shadow)}
+.hero .glowfloor{position:absolute;inset:auto 0 0 0;height:40%;background:radial-gradient(60% 80% at 50% 100%,rgb(240 178 74/.10),transparent 70%);pointer-events:none}
+
+/* grids and cards */
+.grid{display:grid;gap:var(--s5)}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s5)}
+.night .card{background:var(--night-2);border-color:var(--night-line)}
+.note{font-size:var(--fs-14);color:var(--ink-muted)}
+.night .note{color:var(--cream-muted)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:var(--r-pill);background:var(--surface-2);color:var(--ink-muted)}
+.night .tag{background:var(--night-line);color:var(--cream-muted)}
+
+/* idea */
+.meaning{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--s7);align-items:start}
+@media (max-width:860px){.meaning{grid-template-columns:1fr}}
+.dev{font-family:"Noto Sans Devanagari",var(--font-sans);font-size:var(--fs-28);font-weight:600;color:var(--teal)}
+.pillars{display:grid;gap:var(--s4)}
+.pillar{display:grid;grid-template-columns:44px 1fr;gap:var(--s4);padding:var(--s4) 0;border-top:1px solid var(--line)}
+.pillar b{font:600 var(--fs-14)/1 var(--font-sans);color:var(--marigold-deep);padding-top:4px;font-variant-numeric:tabular-nums}
+
+/* logo */
+.logo-stage{display:grid;place-items:center;border-radius:var(--r-lg);min-height:240px;padding:var(--s6)}
+.logo-stage img{width:min(100%,420px);height:auto}
+.st-paper{background:var(--paper);border:1px solid var(--line)}
+.st-night{background:var(--night)}
+.st-teal{background:var(--teal)}
+.st-glow{background:var(--glow)}
+.marks{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:var(--s4)}
+.marks figure{display:grid;gap:8px;justify-items:center;text-align:center}
+.marks .tile{width:100%;aspect-ratio:1;border-radius:var(--r-md);display:grid;place-items:center;border:1px solid var(--line);background:var(--surface)}
+.marks .tile img{width:62%}
+figcaption{font-size:var(--fs-14);color:var(--ink-muted)}
+.clear{position:relative;padding:var(--s6);border:1px dashed var(--marigold);border-radius:var(--r-md);display:grid;place-items:center;background:repeating-linear-gradient(45deg,transparent 0 8px,rgb(229 154 26/.06) 8px 9px)}
+.clear img{width:min(100%,360px);background:var(--paper);outline:1px solid var(--line)}
+.donts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--s4)}
+.dont{border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s4);background:var(--surface)}
+.dont .box{height:90px;display:grid;place-items:center;overflow:hidden;margin-bottom:10px;border-radius:8px;background:var(--surface-2)}
+.dont .box img{height:34px;width:auto}
+.dont p{font-size:var(--fs-14)}
+.dont p::before{content:"✕ ";color:var(--bad);font-weight:700}
+
+/* colour */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--s4)}
+.sw{border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.night .sw{border-color:var(--night-line);background:var(--night-2)}
+.sw .chip{height:96px;display:flex;align-items:flex-end;padding:10px;font-size:12px;font-weight:600}
+.sw .meta{padding:10px 12px;font-size:var(--fs-14);line-height:1.4}
+.sw .meta b{display:block}
+.sw code{font-size:12px;color:var(--ink-muted)}
+.night .sw code{color:var(--cream-muted)}
+.ratio{display:flex;height:56px;border-radius:var(--r-md);overflow:hidden;margin-top:var(--s5);font-size:12px;font-weight:600}
+.ratio div{display:flex;align-items:center;padding:0 12px}
+
+/* type */
+.specimen{display:grid;gap:var(--s5)}
+.big-sample{font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.05;font-weight:600;letter-spacing:-.025em}
+.scale{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:var(--s4)}
+.scale div{display:grid;grid-template-columns:90px 1fr;align-items:baseline;gap:var(--s4)}
+.scale span{font-size:12px;color:var(--ink-muted);font-variant-numeric:tabular-nums}
+.rule{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--s4)}
+.rule .card p{font-size:var(--fs-22);font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.ok-lbl,.no-lbl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;display:block}
+.ok-lbl{color:var(--ok)}.no-lbl{color:var(--bad)}
+
+/* components */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:var(--r-pill);font:600 var(--fs-16)/1 var(--font-sans);border:1.5px solid transparent;cursor:pointer;text-decoration:none;transition:background var(--t-fast),transform var(--t-fast)}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--teal);color:var(--on-teal)}
+.btn-primary:hover{background:#0c4f45}
+.btn-glow{background:var(--glow);color:var(--night)}
+.btn-glow:hover{background:#f5c169}
+.btn-line{border-color:currentColor;background:transparent;color:inherit}
+.btn-row{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center}
+.answer{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-md);overflow:hidden}
+.answer header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface-2);font-size:var(--fs-14)}
+.answer .q{padding:16px 16px 0;font-size:var(--fs-14);color:var(--ink-muted)}
+.answer .a{padding:8px 16px 18px}
+.answer mark{background:rgb(229 154 26/.22);color:inherit;border-radius:4px;padding:0 3px;font-weight:600;box-shadow:inset 0 -2px 0 var(--marigold)}
+.pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:var(--r-pill)}
+.pill.yes{background:#E3F2E8;color:var(--ok)}
+.pill.no{background:#FBE7E5;color:var(--bad)}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--s5)}
+.spec div{border-top:1px solid var(--night-line);padding-top:var(--s4)}
+.spec b{display:block;font-size:var(--fs-spec);line-height:.95;font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.spec b em{font-family:var(--font-serif);font-style:italic;color:var(--glow);font-size:.5em;letter-spacing:0}
+
+/* motion */
+.morph-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--s4);counter-reset:s}
+.morph-steps li{list-style:none;border-top:2px solid var(--night-line);padding-top:12px;counter-increment:s}
+.morph-steps li::before{content:"0" counter(s);display:block;font-size:12px;color:var(--glow);font-weight:700;margin-bottom:6px}
+.morph-steps li.on{border-color:var(--glow)}
+.tbl{width:100%;border-collapse:collapse;font-size:var(--fs-14)}
+.tbl th,.tbl td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--night-line);vertical-align:top}
+.tbl th{color:var(--cream-muted);font-weight:600}
+.tbl-wrap{overflow-x:auto}
+
+/* social */
+.social{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--s5);align-items:start}
+.frame{position:relative;border-radius:14px;overflow:hidden;container-type:inline-size;box-shadow:var(--shadow)}
+.f-sq{aspect-ratio:1}
+.f-story{aspect-ratio:9/16}
+.f-li{aspect-ratio:1200/627}
+.frame .in{position:absolute;inset:0;padding:7cqw;display:flex;flex-direction:column}
+.frame .brand{display:flex;align-items:center;gap:2cqw;font-size:3.6cqw;font-weight:600}
+.frame .brand img{width:6cqw}
+.frame h4{font-weight:600;letter-spacing:-.03em;line-height:1.02;margin-top:auto}
+.frame small{font-size:3.4cqw;opacity:.75;margin-top:3cqw}
+.fr-night{background:radial-gradient(80% 60% at 50% 110%,rgb(240 178 74/.28),transparent 70%),var(--night);color:var(--cream)}
+.fr-night .acc{color:var(--glow)}
+.fr-paper{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.fr-teal{background:var(--teal);color:#fff}
+.frame .dots{position:absolute;right:6cqw;top:16cqw;width:38cqw;opacity:.9}
+.frame .mini-answer{background:#fff;color:var(--ink);border-radius:3cqw;padding:4cqw;font-size:3.6cqw;line-height:1.35;margin-top:auto}
+.frame .mini-answer mark{background:rgb(229 154 26/.25);box-shadow:inset 0 -.5cqw 0 var(--marigold);color:inherit}
+.frame .counter{font-size:22cqw;font-weight:500;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums}
+.frame .counter em{font-family:var(--font-serif);color:var(--glow);font-size:.5em}
+
+/* voice */
+.voice{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--s4)}
+.voice .card p{font-size:var(--fs-18)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+@media (max-width:560px){.vs{grid-template-columns:1fr}}
+
+.downloads a{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--night-line);text-decoration:none}
+.downloads a:hover span:first-child{color:var(--glow)}
+.downloads span:last-child{color:var(--cream-muted);font-size:var(--fs-14)}
+footer{padding:var(--s7) 0;border-top:1px solid var(--night-line)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+
+<header class="bar night">
+  <div class="wrap">
+    <a href="#top" aria-label="NaamRoshan brand kit, top"><img src="logo/logo-horizontal-dark.svg" alt="NaamRoshan"></a>
+    <nav aria-label="Sections">
+      <a href="#idea">Idea</a><a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#type">Type</a>
+      <a href="#components">Components</a><a href="#motion">Motion</a><a href="#social">Social</a><a href="#voice">Voice</a><a href="#files">Files</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<!-- 1. HERO -->
+<section class="hero night" aria-labelledby="h-hero">
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="glowfloor"></div>
+  <p class="status" aria-hidden="true"><i></i><span id="stage-label">Gathering light</span></p>
+  <div class="wrap copy">
+    <p class="eyebrow">Brand kit · v1 · December 2026</p>
+    <h1 id="h-hero">Get <span class="acc">named</span> by AI.</h1>
+    <p class="lead">NaamRoshan helps Indian businesses show up when people ask ChatGPT, Gemini and Google's AI for a recommendation. This page shows how the brand looks, moves and talks.</p>
+  </div>
+</section>
+
+<!-- 2. IDEA -->
+<section id="idea" class="day">
+  <div class="wrap meaning">
+    <div>
+      <p class="eyebrow">The idea</p>
+      <h2>Make your <span class="acc">name</span> shine.</h2>
+      <p class="dev" lang="hi">नाम रोशन करना</p>
+      <p class="lead" style="margin-top:12px">"Naam roshan karna" is what a parent says about a child who did them proud. We do that for a business: when someone asks an AI who to trust, your name comes up, lit.</p>
+      <p style="margin-top:16px">The brand is a <b>diya</b>: a small, steady light that people gather around. Not fireworks. The visuals move from dark to light, the same way a business moves from invisible to named.</p>
+    </div>
+    <div class="pillars" aria-label="Brand principles">
+      <div class="pillar"><b>01</b><div><h3>Show, don't tell</h3><p>Every claim comes with the real AI answer as proof. The AI answer card is our signature.</p></div></div>
+      <div class="pillar"><b>02</b><div><h3>Honest ranges</h3><p>AI answers change from run to run. We say "named in 4 to 6 of 15 questions", never a fake exact rank.</p></div></div>
+      <div class="pillar"><b>03</b><div><h3>Warm, not loud</h3><p>Calm language, one glow per screen, plenty of space. Trust comes from restraint.</p></div></div>
+      <div class="pillar"><b>04</b><div><h3>Built for India</h3><p>English with Hinglish where it's natural. Rupee prices. Replies on WhatsApp. Works on a ₹10,000 phone.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. LOGO -->
+<section id="logo" class="day" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Logo</p>
+    <h2>The <span class="acc">diya</span> mark.</h2>
+    <p class="lead">A flame on a lamp, with particles of light rising around it. The particles are the same ones that move in the hero: the logo is the last frame of the animation.</p>
+
+    <div class="grid g2" style="margin-top:32px">
+      <div class="logo-stage st-paper"><img src="logo/logo-horizontal-light.svg" alt="NaamRoshan logo on paper"></div>
+      <div class="logo-stage st-night"><img src="logo/logo-horizontal-dark.svg" alt="NaamRoshan logo on night"></div>
+      <div class="logo-stage st-teal"><img src="logo/logo-horizontal-mono-white.svg" alt="NaamRoshan logo, white on teal"></div>
+      <div class="logo-stage st-glow"><img src="logo/logo-horizontal-mono-ink.svg" alt="NaamRoshan logo, ink on marigold"></div>
+    </div>
+
+    <h3 style="margin-top:48px">Mark and app icons</h3>
+    <div class="marks" style="margin-top:16px">
+      <figure><div class="tile"><img src="logo/mark.svg" alt=""></div><figcaption>Mark, full colour</figcaption></figure>
+      <figure><div class="tile" style="background:var(--night)"><img src="logo/mark-on-night.svg" alt="" style="width:100%"></div><figcaption>App icon, night</figcaption></figure>
+      <figure><div class="tile" style="background:var(--teal)"><img src="logo/mark-on-teal.svg" alt="" style="width:100%"></div><figcaption>App icon, teal (WhatsApp DP)</figcaption></figure>
+      <figure><div class="tile"><img src="logo/mark-mono-ink.svg" alt=""></div><figcaption>One colour (stamps, print)</figcaption></figure>
+      <figure><div class="tile"><img src="logo/favicon.svg" alt="" style="width:32px"></div><figcaption>Favicon: flame only, no particles</figcaption></figure>
+    </div>
+
+    <div class="grid g2" style="margin-top:48px;align-items:start">
+      <div>
+        <h3>Clear space and size</h3>
+        <p>Keep empty space around the logo equal to the height of the flame on every side. Smallest sizes: horizontal logo 120px wide on screen (30mm in print); the mark alone 24px. Below 24px use the favicon, which drops the particles.</p>
+        <p style="margin-top:12px">Wordmark: <b>Naam</b> in Instrument Sans Semibold, <span class="acc" style="color:var(--teal)">Roshan</span> in Fraunces Italic. The two fonts are the whole type system in one word.</p>
+      </div>
+      <div class="clear"><img src="logo/logo-horizontal-light.svg" alt="Logo with clear space shown"></div>
+    </div>
+
+    <h3 style="margin-top:48px">Don't</h3>
+    <div class="donts" style="margin-top:16px">
+      <div class="dont"><div class="box"><img src="logo/logo-horizontal-light.svg" alt="" style="transform:scaleX(1.5)"></div><p>Stretch or squash it.</p></div>
+      <div class="dont"><div class="box"><img src="logo/logo-horizontal-light.svg" alt="" style="filter:hue-rotate(220deg)"></div><p>Recolour it outside the palette.</p></div>
+      <div class="dont"><div class="box" style="background:#c7b9a0"><img src="logo/logo-horizontal-light.svg" alt="" style="opacity:.8"></div><p>Put it on busy or low-contrast backgrounds.</p></div>
+      <div class="dont"><div class="box"><img src="logo/logo-horizontal-light.svg" alt="" style="filter:drop-shadow(0 4px 4px rgb(0 0 0/.5))"></div><p>Add shadows, outlines or effects.</p></div>
+      <div class="dont"><div class="box"><img src="logo/logo-horizontal-light.svg" alt="" style="transform:rotate(-12deg)"></div><p>Rotate it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. COLOUR -->
+<section id="colour" class="night">
+  <div class="wrap">
+    <p class="eyebrow">Colour</p>
+    <h2>Night for the <span class="acc">story</span>, day for reading.</h2>
+    <p class="lead">Two moods, one family. Night sections (hero, 3D story, social covers) glow with marigold. Day sections (reports, pricing, anything you read) are warm paper with teal for trust.</p>
+
+    <h3 style="margin-top:40px">Night</h3>
+    <div class="swatches" style="margin-top:12px">
+      <div class="sw"><div class="chip" style="background:#0E0D0A;color:#F3F0E8;border-bottom:1px solid #2A2720">Background</div><div class="meta"><b>Night</b><code>#0E0D0A</code></div></div>
+      <div class="sw"><div class="chip" style="background:#17150F;color:#F3F0E8">Panels</div><div class="meta"><b>Night 2</b><code>#17150F</code></div></div>
+      <div class="sw"><div class="chip" style="background:#F3F0E8;color:#0E0D0A">Text</div><div class="meta"><b>Cream</b><code>#F3F0E8</code> · 16.9:1</div></div>
+      <div class="sw"><div class="chip" style="background:#F0B24A;color:#0E0D0A">Light, accent</div><div class="meta"><b>Glow</b><code>#F0B24A</code> · 10.4:1</div></div>
+      <div class="sw"><div class="chip" style="background:#C8743A;color:#0E0D0A">Particle depth</div><div class="meta"><b>Copper</b><code>#C8743A</code> · decoration only</div></div>
+      <div class="sw"><div class="chip" style="background:#5CC2AE;color:#0E0D0A">Links on night</div><div class="meta"><b>Teal glow</b><code>#5CC2AE</code> · 9.1:1</div></div>
+    </div>
+
+    <h3 style="margin-top:40px">Day</h3>
+    <div class="swatches" style="margin-top:12px">
+      <div class="sw"><div class="chip" style="background:#FAF8F4;color:#1C1B17">Background</div><div class="meta"><b>Paper</b><code>#FAF8F4</code></div></div>
+      <div class="sw"><div class="chip" style="background:#F2EEE6;color:#1C1B17">Quiet bands</div><div class="meta"><b>Paper 2</b><code>#F2EEE6</code></div></div>
+      <div class="sw"><div class="chip" style="background:#1C1B17;color:#FAF8F4">Text</div><div class="meta"><b>Ink</b><code>#1C1B17</code> · 16.4:1</div></div>
+      <div class="sw"><div class="chip" style="background:#0F5D52;color:#fff">Buttons, links</div><div class="meta"><b>Teal</b><code>#0F5D52</code> · 7.6:1</div></div>
+      <div class="sw"><div class="chip" style="background:#E59A1A;color:#1C1B17">Your name, highlights</div><div class="meta"><b>Marigold</b><code>#E59A1A</code> · never body text</div></div>
+      <div class="sw"><div class="chip" style="background:#E1F0EC;color:#0F5D52">Selected, "you are here"</div><div class="meta"><b>Teal soft</b><code>#E1F0EC</code></div></div>
+    </div>
+
+    <h3 style="margin-top:40px">How much of each</h3>
+    <div class="ratio" role="img" aria-label="Colour balance: 60% background, 30% text and surfaces, 8% teal, 2% marigold">
+      <div style="flex:60;background:#0E0D0A;color:#B3AE9F;border:1px solid #2A2720">60% background</div>
+      <div style="flex:30;background:#F3F0E8;color:#0E0D0A">30% text, panels</div>
+      <div style="flex:8;background:#0F5D52;color:#fff">8%</div>
+      <div style="flex:2;background:#F0B24A;color:#0E0D0A;padding:0 4px">2</div>
+    </div>
+    <p class="note" style="margin-top:12px">Marigold is precious: one glowing thing per screen. Usually it is the client's own name. Status colours (green Mentioned, red Not mentioned) only appear inside reports.</p>
+  </div>
+</section>
+
+<!-- 5. TYPE -->
+<section id="type" class="day">
+  <div class="wrap specimen">
+    <div>
+      <p class="eyebrow">Typography</p>
+      <h2>Plain sans, one <span class="acc">italic</span> word.</h2>
+      <p class="lead">Headlines are Instrument Sans Semibold. One word per headline (the word that matters) switches to Fraunces Italic. Body is always Instrument Sans. Hindi falls back to Noto Sans Devanagari.</p>
+    </div>
+    <div class="card">
+      <p class="big-sample">Kaun hai <span class="acc">best</span> interior designer in Pune?</p>
+      <p class="note" style="margin-top:12px">Hinglish is fine in headlines and social. Reports and invoices stay in plain English, with a हिंदी toggle.</p>
+    </div>
+    <div class="rule">
+      <div class="card"><span class="ok-lbl">Do</span><p>See what AI <span class="acc">says</span> about you.</p><p class="note" style="font-size:14px;font-weight:400;letter-spacing:0;margin-top:8px">One accent word, the verb or the promise.</p></div>
+      <div class="card"><span class="no-lbl">Don't</span><p><span class="acc">See what</span> AI says <span class="acc">about you.</span></p><p class="note" style="font-size:14px;font-weight:400;letter-spacing:0;margin-top:8px">Two accents cancel each other out.</p></div>
+      <div class="card"><span class="no-lbl">Don't</span><p style="font-family:var(--font-serif);font-style:italic">See what AI says about you.</p><p class="note" style="font-size:14px;font-weight:400;letter-spacing:0;margin-top:8px">Never a whole line in the serif.</p></div>
+    </div>
+    <div class="scale" aria-label="Type scale">
+      <div><span>Display</span><p style="font-size:clamp(2.75rem,7vw,6rem);font-weight:600;letter-spacing:-.03em;line-height:1">Named.</p></div>
+      <div><span>48 / H1</span><p style="font-size:48px;font-weight:600;letter-spacing:-.02em;line-height:1.1">Your free AI audit</p></div>
+      <div><span>36 / H2</span><p style="font-size:36px;font-weight:600;letter-spacing:-.02em;line-height:1.15">What we'll fix first</p></div>
+      <div><span>22 / H3</span><p style="font-size:22px;font-weight:600">Missing from Google's AI answer</p></div>
+      <div><span>18 / Lead</span><p style="font-size:18px;color:var(--ink-muted)">Three changes would put you in more answers within 90 days.</p></div>
+      <div><span>16 / Body</span><p>We asked ChatGPT 15 questions a customer might ask. You were named in 3 of them.</p></div>
+      <div><span>14 / Small</span><p style="font-size:14px;color:var(--ink-muted)">Sample data. Answers change between runs, so we show ranges.</p></div>
+      <div><span>Hindi</span><p lang="hi" style="font-family:'Noto Sans Devanagari',sans-serif;font-size:22px;font-weight:600">AI आपके बारे में क्या कहता है?</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. COMPONENTS -->
+<section id="components" class="day" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Components</p>
+    <h2>The AI answer <span class="acc">card</span>.</h2>
+    <p class="lead">Our signature. The engine, the exact question, the real answer, with the business name lit in marigold if it's there. Used on the site, in reports, on WhatsApp and in every social post.</p>
+    <div class="grid g2" style="margin-top:32px">
+      <article class="answer" aria-label="Sample AI answer, mentioned">
+        <header><span><b>ChatGPT</b> · asked 9 Dec 2026</span><span class="pill yes">Mentioned</span></header>
+        <p class="q">"Best interior designer in Baner, Pune for a 2BHK?"</p>
+        <p class="a">For a 2BHK in Baner, people often recommend <mark>Studio Sample</mark> for modular kitchens and clear quotes, along with a few larger firms…</p>
+      </article>
+      <article class="answer" aria-label="Sample AI answer, not mentioned">
+        <header><span><b>Gemini</b> · asked 9 Dec 2026</span><span class="pill no">Not mentioned</span></header>
+        <p class="q">"Affordable interior designers near Wakad with good reviews?"</p>
+        <p class="a">Some well-reviewed options include two national chains and a local studio with 200+ Google reviews. Your business was not in this answer.</p>
+      </article>
+    </div>
+    <p class="note" style="margin-top:8px"><span class="tag">Sample</span> Business names and answers above are made up for the brand kit.</p>
+
+    <div class="grid g2" style="margin-top:48px">
+      <div>
+        <h3>Buttons</h3>
+        <p class="note">One primary per screen. Verb first. 48px tall, pill shaped.</p>
+        <div class="btn-row" style="margin-top:16px">
+          <a class="btn btn-primary" href="#components">Check my business free</a>
+          <a class="btn btn-line" href="#components" style="color:var(--teal)">See a sample report</a>
+        </div>
+        <div class="btn-row night" style="margin-top:16px;padding:20px;border-radius:var(--r-md)">
+          <a class="btn btn-glow" href="#components">Check my business free</a>
+          <a class="btn btn-line" href="#components">How it works</a>
+        </div>
+      </div>
+      <div>
+        <h3>Chips and labels</h3>
+        <div class="btn-row" style="margin-top:16px">
+          <span class="pill yes">Mentioned</span><span class="pill no">Not mentioned</span>
+          <span class="pill" style="background:#FDF1DC;color:var(--warn)">Partly</span>
+          <span class="tag">Sample</span><span class="tag">Draft price</span>
+        </div>
+        <p class="note" style="margin-top:16px">Any made-up number, name or price on the site or in social posts carries a <b>Sample</b> or <b>Draft</b> label. No exceptions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="night" aria-labelledby="h-spec">
+  <div class="wrap">
+    <p class="eyebrow">Big numbers</p>
+    <h2 id="h-spec">Numbers as <span class="acc">headlines</span>.</h2>
+    <p class="lead">Big, thin, tabular numbers do the talking on night sections, like a spec sheet. Always real, or labelled Sample.</p>
+    <div class="spec" style="margin-top:40px">
+      <div><b>15</b><p class="note">questions asked, the way your customers ask them</p></div>
+      <div><b>4</b><p class="note">AI engines: ChatGPT, Gemini, Perplexity, Google AI</p></div>
+      <div><b>90<em> days</em></b><p class="note">to movement, or the next month is free</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. MOTION -->
+<section id="motion" class="night" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Motion and 3D</p>
+    <h2>Particles become your <span class="acc">name</span>.</h2>
+    <p class="lead">One system of glowing particles tells the whole story. They gather into a flame, become a question, a magnifier, a rising line, and finally the visitor's own business name. The hero at the top of this page runs it.</p>
+    <ol class="morph-steps" id="morph-steps" style="margin-top:32px;padding:0">
+      <li><b>Flame</b><p class="note">Light gathers. "Kya AI aapko jaanta hai?"</p></li>
+      <li><b>Question</b><p class="note">A chat bubble: we ask what customers ask.</p></li>
+      <li><b>Search</b><p class="note">A magnifier: we read every answer.</p></li>
+      <li><b>Growth</b><p class="note">A rising line: fixes, then movement.</p></li>
+      <li><b>Name</b><p class="note">The particles spell the business name.</p></li>
+    </ol>
+    <div class="tbl-wrap" style="margin-top:40px">
+      <table class="tbl">
+        <thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td>--t-fast</td><td>150ms</td><td>Hover, press</td></tr>
+          <tr><td>--t-base</td><td>240ms</td><td>Panels, tooltips, chips</td></tr>
+          <tr><td>--t-slow</td><td>600ms</td><td>Section reveals (fade + 12px rise, once)</td></tr>
+          <tr><td>--t-morph</td><td>1400ms</td><td>Particle shape changes, eased in and out</td></tr>
+          <tr><td>Counter</td><td>"Asking AI… 3 of 15"</td><td>Real progress while an audit runs, never a fake spinner</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g3" style="margin-top:32px">
+      <div class="card"><h3>Text lives in HTML</h3><p class="note">Canvas and 3D are decoration only. Every word is real HTML, so AI crawlers and screen readers can read the page.</p></div>
+      <div class="card"><h3>Cheap phones first</h3><p class="note">Under 4 GB RAM or a slow connection: 600 particles, no 3D library, or a still image. The page never waits for the animation.</p></div>
+      <div class="card"><h3>Reduced motion</h3><p class="note">If the visitor turns motion off, the hero shows the finished diya, still. Nothing moves on its own.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. SOCIAL -->
+<section id="social" class="day">
+  <div class="wrap">
+    <p class="eyebrow">Social templates</p>
+    <h2>Four <span class="acc">formats</span>, one look.</h2>
+    <p class="lead">Night covers stop the scroll; paper slides do the explaining. Every post carries a real AI answer or a real number. PNG exports are in <code>brand/social/</code>.</p>
+    <div class="social" style="margin-top:32px">
+      <figure>
+        <div class="frame f-sq fr-night" id="tpl-post"><div class="in">
+          <div class="brand"><img src="logo/mark-on-night.svg" alt="">NaamRoshan</div>
+          <img class="dots" src="logo/mark.svg" alt="">
+          <h4 style="font-size:11cqw">Does ChatGPT <span class="acc">know</span> your business?</h4>
+          <small>Free check · link in bio</small>
+        </div></div>
+        <figcaption style="margin-top:8px">Instagram post, 1080 × 1080</figcaption>
+      </figure>
+      <figure>
+        <div class="frame f-sq fr-paper" id="tpl-carousel"><div class="in">
+          <div class="brand" style="color:var(--teal)"><img src="logo/mark.svg" alt="">2 / 6</div>
+          <h4 style="font-size:8cqw;margin-top:8cqw">We asked Gemini <span class="acc" style="color:var(--teal)">this</span>:</h4>
+          <div class="mini-answer" style="border:1px solid var(--line)"><b style="font-size:3cqw;color:var(--ink-muted)">"Best dentist in Indiranagar?"</b><br>Patients often mention <mark>Smile Sample Clinic</mark> for painless root canals…</div>
+          <small>Sample answer</small>
+        </div></div>
+        <figcaption style="margin-top:8px">Carousel slide, 1080 × 1080</figcaption>
+      </figure>
+      <figure>
+        <div class="frame f-story fr-night" id="tpl-reel"><div class="in">
+          <div class="brand"><img src="logo/mark-on-night.svg" alt="">NaamRoshan</div>
+          <p class="counter" style="margin-top:auto">3<em> of 15</em></p>
+          <h4 style="font-size:9cqw;margin-top:4cqw">AI answers that <span class="acc">named</span> this studio.</h4>
+          <small>Sample audit · Reel cover</small>
+        </div></div>
+        <figcaption style="margin-top:8px">Reel / Story cover, 1080 × 1920</figcaption>
+      </figure>
+      <figure>
+        <div class="frame f-li fr-teal" id="tpl-li"><div class="in" style="padding:5cqw">
+          <div class="brand" style="font-size:2.4cqw"><img src="logo/mark-mono-white.svg" alt="" style="width:4cqw">NaamRoshan</div>
+          <h4 style="font-size:6cqw;max-width:70%">Your customers ask AI now. <span class="acc" style="color:#F7D58E">Are you</span> in the answer?</h4>
+          <small style="font-size:2.2cqw">Free AI visibility check · link in comments</small>
+        </div></div>
+        <figcaption style="margin-top:8px">LinkedIn / link preview, 1200 × 627</figcaption>
+      </figure>
+    </div>
+
+    <div class="grid g2" style="margin-top:56px">
+      <div>
+        <h3>Imagery</h3>
+        <p>No stock photos of people pointing at laptops. Our pictures are the product: real AI answer cards, report fragments, screen recordings of an audit running. When we show a client, it's their real shop, clinic or studio, photographed in daylight, with permission.</p>
+      </div>
+      <div>
+        <h3>Icons</h3>
+        <p>Line icons, 1.75px stroke, rounded ends (Lucide style). Never emoji as icons. The diya mark is never used as a bullet or decoration; it's only ever the logo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. VOICE -->
+<section id="voice" class="day" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Voice</p>
+    <h2>Like a <span class="acc">trusted</span> CA, not a growth hacker.</h2>
+    <p class="lead">Calm, specific, honest about what we don't know. Short sentences. We explain jargon the first time, every time.</p>
+    <div class="voice" style="margin-top:32px">
+      <div class="card"><span class="ok-lbl">Say</span><p>"You were named in 3 of 15 answers. Your competitor was named in 11. Here's why, and the 3 things we'd fix first."</p></div>
+      <div class="card"><span class="no-lbl">Don't say</span><p>"Rank #1 on ChatGPT guaranteed! 🚀 10x your leads with AI SEO hacks."</p></div>
+      <div class="card"><span class="ok-lbl">Say</span><p>"AI answers change from day to day, so we check each question several times and show you a range."</p></div>
+      <div class="card"><span class="no-lbl">Don't say</span><p>"Our proprietary algorithm reverse-engineers the LLM ranking factors."</p></div>
+    </div>
+    <div class="vs" style="margin-top:24px">
+      <div class="card"><h3>Words we use</h3><p class="note">named, mentioned, answer, question, proof, fix, range, plain, free check, your name</p></div>
+      <div class="card"><h3>Words we avoid</h3><p class="note">guaranteed, hack, dominate, 10x, revolutionary, leverage, synergy, "AI-powered" as a selling point</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. FILES -->
+<section id="files" class="night">
+  <div class="wrap grid g2">
+    <div>
+      <p class="eyebrow">Files</p>
+      <h2>Everything in the <span class="acc">repo</span>.</h2>
+      <p class="lead">All files live in <code>brand/</code> of the NaamRoshan repository. The wordmark is outlined, so the SVGs work without the fonts installed.</p>
+    </div>
+    <div class="downloads">
+      <a href="logo/logo-horizontal-light.svg" target="_blank" rel="noopener"><span>Logo, horizontal, light</span><span>SVG</span></a>
+      <a href="logo/logo-horizontal-dark.svg" target="_blank" rel="noopener"><span>Logo, horizontal, night</span><span>SVG</span></a>
+      <a href="logo/logo-stacked-light.svg" target="_blank" rel="noopener"><span>Logo, stacked, light</span><span>SVG</span></a>
+      <a href="logo/logo-stacked-dark.svg" target="_blank" rel="noopener"><span>Logo, stacked, night</span><span>SVG</span></a>
+      <a href="logo/mark-on-teal.svg" target="_blank" rel="noopener"><span>App icon / WhatsApp picture</span><span>SVG</span></a>
+      <a href="logo/favicon.svg" target="_blank" rel="noopener"><span>Favicon</span><span>SVG</span></a>
+      <a href="tokens.css" target="_blank" rel="noopener"><span>Design tokens</span><span>CSS</span></a>
+    </div>
+  </div>
+  <footer class="wrap" style="margin-top:64px"><p class="note">NaamRoshan brand kit v1 · December 2026 · Fonts: Instrument Sans, Fraunces, Noto Sans Devanagari (all SIL Open Font License).</p></footer>
+</section>
+</main>
+
+<script>
+(() => {
+  const cv = document.getElementById('particles');
+  const ctx = cv.getContext('2d');
+  const label = document.getElementById('stage-label');
+  const stepsEl = document.getElementById('morph-steps');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lowEnd = (navigator.deviceMemory && navigator.deviceMemory < 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4);
+  let W, H, DPR, N, P = [], targets = [], stage = 0, t0 = 0;
+  const names = ['Gathering light', 'Asking AI…', 'Reading answers', 'Fixing, then growing', 'Named'];
+  const stages = ['flame', 'bubble', 'search', 'growth', 'name'];
+
+  function sample(draw) {
+    const off = document.createElement('canvas');
+    const w = 400, h = 260; off.width = w; off.height = h;
+    const o = off.getContext('2d');
+    o.fillStyle = '#fff'; o.strokeStyle = '#fff'; o.lineCap = 'round'; o.lineJoin = 'round';
+    draw(o, w, h);
+    const d = o.getImageData(0, 0, w, h).data, pts = [];
+    for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2) if (d[(y * w + x) * 4 + 3] > 128) pts.push([x / w, y / h]);
+    const out = [];
+    for (let i = 0; i < N; i++) { const p = pts[(Math.random() * pts.length) | 0] || [.5, .5]; out.push([p[0] + (Math.random() - .5) * .004, p[1] + (Math.random() - .5) * .006]); }
+    return out;
+  }
+  const shapes = {
+    flame: o => { o.save(); o.translate(200, 128); o.scale(2.1, 2.1);
+      o.beginPath(); o.moveTo(3, -38); o.bezierCurveTo(-4, -26, -17, -16, -17, -2); o.bezierCurveTo(-17, 10, -9, 16, 0, 16);
+      o.bezierCurveTo(10, 16, 17, 9, 16, -3); o.bezierCurveTo(15, -14, 5, -20, 6, -30); o.bezierCurveTo(6, -34, 5, -36, 3, -38); o.fill();
+      o.beginPath(); o.moveTo(-30, 20); o.bezierCurveTo(-26, 36, -12, 42, 0, 42); o.bezierCurveTo(12, 42, 26, 36, 30, 20); o.bezierCurveTo(18, 25, -18, 25, -30, 20); o.fill();
+      o.restore(); },
+    bubble: o => { o.lineWidth = 14; o.beginPath(); o.roundRect(110, 60, 180, 110, 36); o.stroke();
+      o.beginPath(); o.moveTo(150, 168); o.lineTo(130, 210); o.lineTo(190, 170); o.stroke();
+      o.font = '600 60px Instrument Sans, sans-serif'; o.textAlign = 'center'; o.fillText('?', 200, 136); },
+    search: o => { o.lineWidth = 16; o.beginPath(); o.arc(180, 110, 58, 0, Math.PI * 2); o.stroke(); o.lineWidth = 22; o.beginPath(); o.moveTo(222, 152); o.lineTo(270, 200); o.stroke(); },
+    growth: o => { o.lineWidth = 14; o.beginPath(); o.moveTo(80, 200); o.lineTo(150, 160); o.lineTo(200, 175); o.lineTo(320, 70); o.stroke();
+      o.beginPath(); o.moveTo(285, 66); o.lineTo(326, 64); o.lineTo(322, 104); o.stroke(); o.lineWidth = 4; o.beginPath(); o.moveTo(70, 220); o.lineTo(330, 220); o.stroke(); },
+    name: (o, w) => { let fs = 84; o.font = `italic 500 ${fs}px Fraunces, Georgia, serif`;
+      const s = 'Roshan'; while (o.measureText(s).width > w * .9 && fs > 20) { fs -= 4; o.font = `italic 500 ${fs}px Fraunces, Georgia, serif`; }
+      o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillText(s, w / 2, 130); }
+  };
+
+  function layout() {
+    DPR = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  function box() { // where the shape sits: right side on desktop, top on phone
+    const wide = W > 820; const bw = wide ? Math.min(W * .5, 720) : W * .95;
+    const bh = bw * .65; return { x: wide ? W - bw - W * .04 : (W - bw) / 2, y: wide ? (H - bh) / 2 - 20 : H * .06, w: bw, h: bh };
+  }
+  function init() {
+    layout(); N = reduce ? 900 : lowEnd ? 600 : (W < 700 ? 900 : 1600);
+    targets = stages.map(s => sample(shapes[s]));
+    P = Array.from({ length: N }, (_, i) => ({ x: Math.random() * W, y: Math.random() * H, fx: 0, fy: 0, s: Math.random(), r: .6 + Math.random() * 1.6, ph: Math.random() * 6.28 }));
+    setStage(reduce ? 0 : 0, true);
+  }
+  function setStage(i, snap) {
+    stage = i; t0 = performance.now(); const b = box();
+    P.forEach((p, k) => { p.fx = p.x; p.fy = p.y; p.tx = b.x + targets[i][k][0] * b.w; p.ty = b.y + targets[i][k][1] * b.h; if (snap && reduce) { p.x = p.tx; p.y = p.ty; } });
+    label.textContent = names[i];
+    if (stepsEl) [...stepsEl.children].forEach((li, k) => li.classList.toggle('on', k === i));
+  }
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  function frame(now) {
+    const k = Math.min(1, (now - t0) / 1400), e = ease(k);
+    ctx.clearRect(0, 0, W, H);
+    for (const p of P) {
+      const wob = reduce ? 0 : Math.sin(now / 900 + p.ph) * 1.2;
+      p.x = p.fx + (p.tx - p.fx) * e + wob * .6; p.y = p.fy + (p.ty - p.fy) * e + wob;
+      const a = .35 + p.s * .65;
+      ctx.fillStyle = p.s > .82 ? `rgba(200,116,58,${a})` : `rgba(240,178,74,${a})`;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+    }
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  let timer;
+  function loop() { clearInterval(timer); if (reduce) return; timer = setInterval(() => { if (!document.hidden) setStage((stage + 1) % stages.length); }, 3600); }
+  const start = () => { init(); requestAnimationFrame(frame); loop(); };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(start);
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { layout(); setStage(stage); if (reduce) requestAnimationFrame(frame); }, 200); });
+})();
+</script>
+</body>
+</html>

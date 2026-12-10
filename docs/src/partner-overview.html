@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>NaamRoshan: Partner Overview</title>
+<style>
+@page{size:A4;margin:11mm 12mm}
+*{box-sizing:border-box}
+body{margin:0;font:8.6pt/1.42 "Inter",sans-serif;color:#1c1b17}
+h1{font:700 22pt/1 "Inter Display","Inter",sans-serif;letter-spacing:-.02em;margin:0}
+h2{font:700 9.6pt/1.2 "Inter Display","Inter",sans-serif;color:#0F5D52;margin:0 0 4px;padding-bottom:3px;border-bottom:1.5px solid #0F5D52}
+p{margin:0 0 4px}ul,ol{margin:0;padding-left:13px}li{margin:1px 0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #E59A1A;padding-bottom:7px;margin-bottom:8px}
+.tag{font-size:9.5pt;color:#5E5A50;margin-top:4px}
+.meta{text-align:right;font-size:7.6pt;color:#5E5A50}
+.lead{font-size:9.4pt;background:#E1F0EC;padding:7px 9px;border-radius:5px;margin-bottom:8px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.full{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;font-size:8pt}
+td,th{padding:2.5px 4px;border-bottom:1px solid #E3DDD1;vertical-align:top;text-align:left}
+th{color:#5E5A50;font-weight:600}
+td:first-child{font-weight:600;white-space:nowrap}
+code{font:7.8pt "JetBrains Mono",monospace;background:#F2EEE6;padding:0 2px;border-radius:2px}
+.flow{display:flex;flex-wrap:wrap;gap:3px;align-items:center;font-size:7.8pt}
+.flow span{background:#F2EEE6;border:1px solid #E3DDD1;border-radius:3px;padding:2px 5px}
+.flow b{color:#E59A1A}
+.foot{margin-top:8px;padding-top:5px;border-top:1px solid #E3DDD1;font-size:7.2pt;color:#5E5A50}
+</style></head><body>
+<div class="top"><div><h1>NaamRoshan</h1><div class="tag">Get named by AI. AI search visibility (AEO / GEO / SEO) for Indian businesses.</div></div>
+<div class="meta">Partner overview · 1 page<br>Status: prototype + plan, Dec 2026<br>Repo: github.com/Rawhhit/Naamroshan</div></div>
+
+<p class="lead"><b>The idea in one line:</b> customers now ask ChatGPT, Gemini, Perplexity and Google's AI Overviews "who's the best X in my city?". We show a business exactly what those AI engines answer (real answers, not a score), explain why they're skipped, and fix it, priced in rupees for Indian SMBs. Existing tools (Profound, Peec, Otterly, Semrush, Ahrefs) mostly <i>track</i> in dollars; agencies are opaque. We <i>do the fixes</i>, show proof and build for India (Hinglish queries, WhatsApp delivery).</p>
+
+<div class="g">
+<div><h2>Website pages (prototype built, sample data)</h2>
+<table>
+<tr><td>1. Landing</td><td>Hook headline, 3-field form (business, city, category), sample AI answer card, how it works, written promise, FAQ.</td></tr>
+<tr><td>2. Live audit</td><td>Streams ~15 customer questions × 4 engines; each answer card shows Mentioned / Not mentioned. The "aha" moment.</td></tr>
+<tr><td>3. Report</td><td>Score vs 3 competitors, sources AI trusted instead, top 3 fixes with free DIY steps, EN/Hindi toggle, email gate.</td></tr>
+<tr><td>4. Plans</td><td>Free DIY · Track ₹1,999/mo · Done-for-you ₹15,000/mo (draft prices), each with a timeline.</td></tr>
+<tr><td>5. Onboarding</td><td>Day 1→7→30→90 roadmap, weekly WhatsApp update, named contact.</td></tr>
+<tr><td>6. Admin (to build)</td><td>Approvals queue for AI-agent drafts, audit runs, leads, cost monitor.</td></tr>
+</table></div>
+
+<div><h2>Proposed architecture</h2>
+<table>
+<tr><td>Frontend</td><td>Next.js (App Router) on Vercel; SSR/static so the site itself is crawlable by AI (we sell this).</td></tr>
+<tr><td>Signature UI</td><td>Three.js particle system that morphs (diya flame → chat bubble → name). Reduced-motion + low-end Android fallback.</td></tr>
+<tr><td>Data</td><td>Supabase (Postgres + auth). Tables: businesses, audits, questions, answers, mentions, sources, leads, approvals.</td></tr>
+<tr><td>Jobs</td><td>Queue + worker for audits (async; email/WhatsApp when ready). Controls load and spend.</td></tr>
+<tr><td>AI calls</td><td>LLM APIs with web search for each engine; cheap model for querying, stronger model for recommendations.</td></tr>
+<tr><td>Comms</td><td>Transactional email (Resend/Brevo); WhatsApp Business API later (Twilio); Cal.com; Razorpay.</td></tr>
+</table></div>
+
+<div class="full"><h2>Audit engine pipeline (the core product)</h2>
+<div class="flow"><span>Input: name, city, category</span><b>→</b><span>Generate 15–50 buyer prompts (EN + Hinglish, local intent)</span><b>→</b><span>Query each engine, store raw answer + citations</span><b>→</b><span>Entity match: is the business mentioned? position? facts correct?</span><b>→</b><span>Extract competitors + cited sources</span><b>→</b><span>Score as a range (answers drift run to run)</span><b>→</b><span>Gap analysis → ranked fixes</span><b>→</b><span>Report + screenshots</span></div></div>
+
+<div><h2>AI agent team (humans approve)</h2>
+<p>Dev · Audit · Research · Content · Outreach · Delivery · Reporting · Ops. Built as Claude Code agents with skills and scheduled tasks. <b>Rule:</b> agents draft; nothing client-facing, public, financial or code-merging happens without founder approval (PRs for code; drafts for email/posts).</p></div>
+
+<div><h2>Engineering guardrails</h2>
+<ul><li>Free audit: email gate, Turnstile, 1/email/domain, 7-day cache, hard API spend caps.</li>
+<li>Est. cost ₹5–30 per audit; running ₹3–8k/mo early (estimates to verify).</li>
+<li>All copy in HTML (not canvas), JSON-LD, robots open to AI crawlers.</li>
+<li>Honest UX: show raw answers, ranges, clearly label samples.</li></ul></div>
+
+<div><h2>Roadmap</h2>
+<ol><li>Wk 1: repo setup, Next.js port of prototype, CLAUDE.md, agent specs.</li>
+<li>Wk 2–3: real audit engine (replace sample data), DB, queue.</li>
+<li>Wk 3–4: brand kit + 3D hero, report emails, admin approvals.</li>
+<li>Wk 5–8: launch, 100 audits, first paid clients; Tracker plan.</li></ol></div>
+
+<div><h2>Open decisions (input welcome)</h2>
+<ul><li>Which engines/APIs first, and how to measure Google AI Overviews reliably.</li>
+<li>Queue choice (Supabase queues vs Inngest/QStash) and worker hosting.</li>
+<li>Approval channel: email first → admin dashboard later.</li>
+<li>First niche (home/interiors, clinics or D2C).</li></ul></div>
+</div>
+<div class="foot">Competitor pricing and funding figures come from third-party sources and are indicative. Prices are drafts. Full business document attached separately.</div>
+</body></html>

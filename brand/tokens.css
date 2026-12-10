@@ -1,0 +1,29 @@
+/* NaamRoshan brand tokens. Source of truth: brand/BRAND.md */
+:root{
+  color-scheme: light dark;
+  /* Day (reading sections) */
+  --paper:#FAF8F4; --surface:#FFFFFF; --surface-2:#F2EEE6; --line:#E3DDD1;
+  --ink:#1C1B17; --ink-muted:#5E5A50;
+  --teal:#0F5D52; --teal-soft:#E1F0EC; --on-teal:#FFFFFF;
+  --marigold:#E59A1A; --marigold-deep:#9A5B00;
+  /* Night (hero, 3D story, social covers) */
+  --night:#0E0D0A; --night-2:#17150F; --night-line:#2A2720;
+  --cream:#F3F0E8; --cream-muted:#B3AE9F;
+  --glow:#F0B24A; --copper:#C8743A; --teal-glow:#5CC2AE;
+  /* Status */
+  --ok:#1F7A3E; --warn:#9A5B00; --bad:#B42318;
+  /* Type */
+  --font-sans:"Instrument Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-serif:"Fraunces", Georgia, serif;
+  --fs-14:.875rem; --fs-16:1rem; --fs-18:1.125rem; --fs-22:1.375rem; --fs-28:1.75rem;
+  --fs-36:2.25rem; --fs-48:3rem; --fs-display:clamp(2.75rem,7vw,6rem); --fs-spec:clamp(3.5rem,10vw,8rem);
+  /* Space, shape, depth */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
+  --r-sm:6px; --r-md:12px; --r-lg:20px; --r-pill:999px;
+  --shadow:0 1px 2px rgb(0 0 0/.05),0 8px 24px rgb(0 0 0/.06);
+  --glow-shadow:0 0 40px rgb(240 178 74/.35);
+  /* Motion */
+  --ease-out:cubic-bezier(.22,1,.36,1); --ease-in-out:cubic-bezier(.65,0,.35,1);
+  --t-fast:150ms; --t-base:240ms; --t-slow:600ms; --t-morph:1400ms;
+}
+@media (prefers-reduced-motion: reduce){:root{--t-fast:0ms;--t-base:0ms;--t-slow:0ms;--t-morph:0ms}}

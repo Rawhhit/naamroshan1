@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NaamRoshan Prototype</title>
+<meta name="claude:search" content="A clickable website prototype for NaamRoshan, a service that helps small businesses get recommended by AI assistants and Google AI answers. Visitors enter their business, watch a simulated live audit of AI answers, read a plain-language report, compare plans and see an onboarding roadmap. Calm teal and marigold design with answer cards as evidence. Also known as an AEO, GEO and SEO audit landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Instrument+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, but hushed: a trusted advisor showing evidence
+   IDEA an evidence file: every claim backed by the actual AI answer, stamped Mentioned / Not mentioned
+   PICTURE the AI answer card, large, with the business name highlighted in marigold or missing
+   COLOUR deep teal bands to the edges, white surfaces, marigold only for the business's own name
+   TYPE Fraunces 600 headings + Instrument Sans text (Noto Sans Devanagari for Hindi)
+   LAYOUT laptop: headline across, form beside evidence card; phone: headline, card, form */
+:root{color-scheme:light dark;
+--bg:light-dark(#FAF8F4,#14130F);--surface:light-dark(#FFFFFF,#1D1C17);--surface2:light-dark(#F2EEE6,#262520);
+--line:light-dark(#E3DDD1,#38362E);--ink:light-dark(#1C1B17,#F3F0E8);--muted:light-dark(#5E5A50,#B3AE9F);
+--pri:light-dark(#0F5D52,#5CC2AE);--pri-ink:light-dark(#FFFFFF,#0B1F1B);--pri-soft:light-dark(#E1F0EC,#173530);
+--acc:light-dark(#E59A1A,#F0B24A);--ok:light-dark(#1F7A3E,#5BCB83);--warn:light-dark(#9A5B00,#E8A93B);--bad:light-dark(#B42318,#F07A6E);
+--band:light-dark(#0F5D52,#0C3631);--band-ink:#F4FBF9;--band-muted:#BFE0D8;
+--shadow:light-dark(0 1px 2px rgb(0 0 0/.05),0 0 0 transparent),light-dark(0 8px 24px rgb(0 0 0/.06),0 0 0 transparent);
+--serif:"Fraunces",Georgia,serif;--sans:"Instrument Sans","Noto Sans Devanagari",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.2vw,56px)}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:22px;line-height:1.25}
+p{margin:0}a{color:var(--pri)}
+.wrap{max-width:1120px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.dark{background:var(--band);color:var(--band-ink)}.dark .lede{color:var(--band-muted)}
+.lede{font-size:18px;color:var(--muted);max-width:62ch;margin-top:16px}
+.small{font-size:14px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px var(--sans);border:1.5px solid var(--pri);background:var(--pri);color:var(--pri-ink);text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(.92)}.btn.sec{background:transparent;color:var(--pri)}.btn.quiet{border-color:transparent;background:transparent;color:var(--pri);padding:0 8px}
+.dark .btn.sec{color:var(--band-ink);border-color:var(--band-ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);color:var(--ink)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{font:600 20px var(--serif);color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo svg{color:var(--pri)}
+nav .links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav .links a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500}
+nav .links a:hover{background:var(--surface2)}
+nav .links a.btn{color:var(--pri-ink);border-radius:999px;padding:0 18px;margin-left:8px}nav .links a.btn:hover{background:var(--pri)}
+@media(max-width:700px){nav .links a:not(.btn){display:none}}
+/* hero */
+.hero h1{max-width:18ch}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;margin-top:40px;align-items:start}
+.form{padding:28px;display:grid;gap:16px}
+.form h2{font-size:24px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+input,select{width:100%;min-height:48px;padding:10px 14px;font:16px var(--sans);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px}
+input:focus{border-color:var(--pri)}
+.trust{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.trust span{display:flex;gap:6px;align-items:center}
+@media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero-grid .ans{order:-1}}
+/* answer card */
+.ans{padding:22px 24px}
+.ans .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.eng{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.eng i{width:10px;height:10px;border-radius:50%;background:var(--pri)}
+.q{font-weight:600;font-size:17px;padding:12px 14px;background:var(--surface2);border-radius:8px;margin-bottom:12px}
+.a{color:var(--ink)}
+.a ol{margin:8px 0 0;padding-left:22px}.a li{margin:4px 0}
+mark{background:color-mix(in srgb,var(--acc) 38%,transparent);color:inherit;padding:0 3px;border-radius:3px;font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap;border:1px solid currentColor}
+.chip.no{color:var(--bad)}.chip.yes{color:var(--ok)}.chip.partly{color:var(--warn)}
+.missing{margin-top:14px;padding:10px 12px;border-left:3px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent);font-size:15px}
+.sample{font-size:13px;color:var(--muted);margin-top:12px}
+.dark .sample{color:var(--band-muted)}
+/* then/now */
+.shift{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:40px;border-top:2px solid var(--ink)}
+.shift div{padding:24px 24px 0 0}
+.shift svg{width:64px;height:64px;color:var(--pri);margin-bottom:12px}
+.shift b{display:block;font-family:var(--serif);font-size:22px;margin-bottom:6px}
+@media(max-width:760px){.shift{grid-template-columns:minmax(0,1fr)}}
+.term{border-bottom:1.5px dotted currentColor;cursor:help;position:relative}
+.term:hover::after,.term:focus::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 8px);width:min(280px,80vw);background:var(--ink);color:var(--bg);font:400 14px/1.45 var(--sans);padding:10px 12px;border-radius:8px;z-index:30;letter-spacing:0}
+/* route */
+.route{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
+.route::before{content:"";position:absolute;left:12px;right:12px;top:11px;height:4px;background:var(--pri);border-radius:2px}
+.stop{position:relative;padding-top:40px}
+.stop::before{content:"";position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--bg);border:5px solid var(--pri)}
+.stop:last-child::before{background:var(--acc);border-color:var(--acc)}
+.stop p{color:var(--muted);margin-top:8px}
+@media(max-width:760px){.route{grid-template-columns:minmax(0,1fr)}.route::before{left:11px;right:auto;top:12px;bottom:12px;width:4px;height:auto}.stop{padding:0 0 0 48px}}
+/* promise */
+.promise{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:40px}
+.promise .card{padding:24px}
+.promise ul{margin:12px 0 0;padding-left:20px}.promise li{margin:8px 0}
+.promise .lead{background:var(--pri-soft);border-color:transparent}
+@media(max-width:900px){.promise{grid-template-columns:minmax(0,1fr)}}
+.placeholder{border:2px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;list-style-position:outside}
+details p{margin-top:10px;color:var(--muted);max-width:68ch}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap;padding:32px max(5vw,16px)}
+/* journey stepper */
+.steps{display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0;margin:0 0 32px}
+.steps li{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--surface2);font-size:14px;font-weight:500;color:var(--muted)}
+.steps li.done{color:var(--ok)}.steps li.now{background:var(--pri-soft);color:var(--pri);font-weight:600}
+/* audit */
+.audit-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px;margin-top:32px;align-items:start}
+.prog{height:10px;background:var(--surface2);border-radius:999px;overflow:hidden;margin:16px 0 8px}
+.prog i{display:block;height:100%;width:0;background:var(--pri);transition:width .5s}
+.feed{display:grid;gap:12px;margin-top:20px}
+.feed .ans{animation:in .4s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tip{padding:22px;position:sticky;top:88px;background:var(--pri-soft);border:0}
+.tip b{display:block;font-family:var(--serif);font-size:20px;margin-bottom:8px}
+@media(max-width:860px){.audit-grid{grid-template-columns:minmax(0,1fr)}.tip{position:static;order:-1}}
+/* report */
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.lang button{min-height:38px;min-width:52px;border:0;border-radius:999px;background:transparent;font:600 15px var(--sans);color:var(--muted);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--pri);color:var(--pri-ink)}
+[data-lang=en] .hi,[data-lang=hi] .en{display:none}
+.hi{font-family:"Noto Sans Devanagari",var(--sans);letter-spacing:0}
+.score{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;align-items:center;margin-top:24px}
+.big{font:600 clamp(64px,10vw,112px)/1 var(--serif);letter-spacing:-.03em}
+.big small{font-size:.35em;color:var(--muted)}
+.bars{display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:minmax(7em,11em) minmax(0,1fr) 3.5em;gap:12px;align-items:center;font-size:15px}
+.bar .t{height:22px;background:var(--surface2);border-radius:4px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--muted);border-radius:4px}
+.bar.you .t i{background:var(--acc)}.bar.you{font-weight:600}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:760px){.score{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr) 3.5em}.bar .t{grid-column:1/-1;grid-row:2}}
+.part{margin-top:56px;padding-top:32px;border-top:1px solid var(--line)}
+.srcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin-top:20px}
+.src{padding:16px 18px;display:grid;gap:6px}
+.src .h{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;font-weight:600}
+.fix{padding:22px 24px;margin-top:14px}
+.fix .meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.pill{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--surface2);white-space:nowrap}
+.fix details{border:0;padding:4px 0 0}.fix summary{font-size:16px;color:var(--pri)}
+.fix ol{margin:10px 0 0;padding-left:22px;color:var(--muted)}
+.gate{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;padding:28px;margin-top:56px;align-items:end}
+.gate form{display:flex;gap:10px;flex-wrap:wrap}.gate input{flex:1 1 14em}
+@media(max-width:760px){.gate{grid-template-columns:minmax(0,1fr)}}
+.ok-msg{color:var(--ok);font-weight:600;margin-top:10px}
+/* plans */
+.plans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr);gap:20px;margin-top:32px;align-items:stretch}
+.plan{padding:28px;display:flex;flex-direction:column;gap:14px}
+.plan.feat{border:2px solid var(--pri)}
+.price{font:600 40px/1 var(--serif);white-space:nowrap}.price span{font:500 16px var(--sans);color:var(--muted)}
+.draft{font-size:13px;font-weight:600;color:var(--warn)}
+.plan ul{margin:0;padding-left:20px;flex:1}.plan li{margin:6px 0}
+.tl{font-size:14px;border-top:1px solid var(--line);padding-top:12px;display:grid;gap:6px}
+.tl div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px}.tl b{white-space:nowrap}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
+/* onboarding */
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:32px;list-style:none;padding:0}
+.road li{padding:20px 18px 20px 0;border-top:6px solid var(--line);position:relative}
+.road li.done{border-color:var(--pri)}.road li.now{border-color:var(--acc)}
+.road .d{font-weight:600;color:var(--muted);font-size:14px}.road li.now .d{color:var(--warn)}
+.road h3{font-size:20px;margin:4px 0 8px}
+.here{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;background:var(--acc);color:#1C1B17;padding:2px 10px;border-radius:999px}
+@media(max-width:760px){.road{grid-template-columns:minmax(0,1fr)}.road li{border-top:0;border-left:6px solid var(--line);padding:12px 0 16px 18px}.road li.done{border-color:var(--pri)}.road li.now{border-color:var(--acc)}}
+.ob{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;margin-top:48px;align-items:start}
+@media(max-width:860px){.ob{grid-template-columns:minmax(0,1fr)}}
+.chat{padding:20px;background:var(--surface2)}
+.bubble{background:var(--surface);border-radius:12px 12px 12px 4px;padding:14px 16px;margin-top:10px;max-width:46ch;box-shadow:var(--shadow)}
+.bubble ul{margin:8px 0;padding-left:20px}
+.who{display:flex;gap:12px;align-items:center}
+.av{width:48px;height:48px;border-radius:50%;background:var(--pri-soft);color:var(--pri);display:grid;place-items:center;font-weight:600;flex:none}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-dot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+</svg>
+
+<nav aria-label="Main"><div class="wrap">
+  <a class="logo" href="#home"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="var(--acc)" stroke="none"/><path stroke="var(--acc)" d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>NaamRoshan</a>
+  <div class="links"><a href="#home" data-jump="how">How it works</a><a href="#plans">Plans</a><a href="#home" data-jump="promise">Our promise</a><a class="btn" href="#home" data-jump="check">Check my business</a></div>
+</div></nav>
+
+<main>
+<!-- HOME -->
+<section data-view="home">
+  <div class="band dark hero"><div class="wrap">
+    <h1 tabindex="-1">Customers are asking ChatGPT for businesses like yours. Is it naming you?</h1>
+    <p class="lede">See exactly what ChatGPT, Gemini, Perplexity and Google's AI answers say when people look for what you sell, and what to fix so they name you.</p>
+    <div class="hero-grid">
+      <form class="card form" id="check" novalidate>
+        <h2>Free check, 2 minutes</h2>
+        <div><label for="biz">Business name</label><input id="biz" autocomplete="organization" value="Sharma Interiors" required></div>
+        <div><label for="city">City</label><input id="city" autocomplete="address-level2" value="Pune" required></div>
+        <div><label for="cat">What do you do?</label><input id="cat" value="interior designer" required></div>
+        <button class="btn" type="submit">Check my business</button>
+        <div class="trust"><span><svg width="18" height="18"><use href="#i-lock"/></svg>No signup needed</span><span><svg width="18" height="18"><use href="#i-eye"/></svg>You see every AI answer</span></div>
+      </form>
+      <div>
+        <article class="card ans" aria-label="Example AI answer">
+          <div class="top"><span class="eng"><i></i>ChatGPT</span><span class="chip no"><svg width="14" height="14"><use href="#i-x"/></svg>Not mentioned</span></div>
+          <div class="q">“Who is the best interior designer in Pune?”</div>
+          <div class="a">Here are some well-reviewed interior designers in Pune:<ol><li><b>Aangan &amp; Co.</b>: known for modern Indian homes, 4.8★ on Google</li><li><b>Kraft &amp; Kin</b>: modular kitchens and 2BHK makeovers</li><li><b>Nestwell</b>: budget-friendly full-home packages</li></ol></div>
+          <p class="missing"><b>Sharma Interiors</b> was not named, even though you do the same work in the same city.</p>
+        </article>
+        <p class="sample">Sample answer for illustration. Your check shows the real answers for your business.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>People stopped scrolling search results. They ask, and AI picks for them.</h2>
+    <div class="shift">
+      <div><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="8" y="10" width="48" height="44" rx="4"/><path d="M16 22h32M16 31h26M16 40h30"/></svg><b>Then</b><p>Someone Googled, scanned ten links and picked one. <span class="term" tabindex="0" data-tip="SEO: making your website rank high in Google's normal list of links.">SEO</span> got you on that list.</p></div>
+      <div><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 14h44v28H30l-12 10V42h-8z"/><path d="M20 25h24M20 32h14"/></svg><b>Now</b><p>They ask ChatGPT or see Google's AI answer, which names two or three businesses. Being named is <span class="term" tabindex="0" data-tip="AEO and GEO: making your business the one AI assistants and Google's AI answers quote and recommend.">AEO and GEO</span>.</p></div>
+      <div><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="32" cy="32" r="22"/><path d="m23 32 6 6 12-13"/></svg><b>So</b><p>If AI doesn't know you, you lose the customer before they ever see your website. The good news: what AI trusts can be fixed.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band" id="how" style="background:var(--surface)"><div class="wrap">
+    <h2>How it works: see it, understand it, fix it</h2>
+    <div class="route">
+      <div class="stop"><h3>See what AI says</h3><p>We ask the AI assistants 15 questions your customers really ask, in English and Hinglish, and show you every answer.</p></div>
+      <div class="stop"><h3>Understand why</h3><p>We show the sources AI trusted instead of you: listings, reviews, articles, competitor pages.</p></div>
+      <div class="stop"><h3>Fix it, and prove it</h3><p>Do it yourself with our free steps, or we do it for you, with before and after screenshots every week.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band" id="promise"><div class="wrap">
+    <h2>Our promise, in writing</h2>
+    <p class="lede">AI answers are new and they change. You deserve to know exactly what we do and what nobody can promise.</p>
+    <div class="promise">
+      <div class="card lead"><h3>We always</h3><ul><li>Show you the real AI answers, never just a score</li><li>Publish our prices in rupees</li><li>Report ranges, because AI answers shift week to week</li><li>Measure enquiries and calls, not vanity numbers</li></ul></div>
+      <div class="card"><h3>We never</h3><ul><li>Post fake reviews or fake accounts</li><li>Lock you into long contracts</li><li>Hide what we changed on your site</li></ul></div>
+      <div class="card"><h3>Nobody can guarantee</h3><ul><li>Being named first, every time</li><li>Results in days. Expect 4 to 12 weeks</li></ul><p class="small" style="margin-top:12px">If nothing moves in 90 days on Done for you, your next month is free.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band" style="background:var(--surface)"><div class="wrap">
+    <h2>Proof, when we have it</h2>
+    <p class="lede">We won't show made-up testimonials. Real before and after results go here as our first clients finish 90 days.</p>
+    <div class="placeholder" style="margin-top:24px">Case study placeholder: first client's before/after AI answers, with their permission.</div>
+  </div></div>
+
+  <div class="band"><div class="wrap" style="max-width:800px">
+    <h2>Questions people ask</h2>
+    <div style="margin-top:24px">
+      <details><summary>Is this the same as SEO?</summary><p>It builds on SEO. Google still matters, and AI assistants lean on many of the same signals. We add what AI specifically looks for: clear facts about you, reviews, listings and pages that answer questions directly.</p></details>
+      <details><summary>Do I need a website?</summary><p>It helps, but many local businesses start with their Google Business Profile, listings and reviews. The check tells you which matters most for you.</p></details>
+      <details><summary>Why do results change week to week?</summary><p>AI assistants don't give the same answer every time. That's why we ask many questions repeatedly and report a range, not a single magic number.</p></details>
+      <details><summary>Can I do it myself?</summary><p>Yes. Every report comes with free step-by-step fixes. Many owners do the first few themselves.</p></details>
+    </div>
+  </div></div>
+
+  <div class="band dark"><div class="wrap" style="display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap">
+    <div><h2 style="max-width:20ch">Jab customer AI se poochhe, naam aapka aaye.</h2><p class="lede">When customers ask AI, let your name be the answer. Find out where you stand today.</p></div>
+    <a class="btn sec" href="#home" data-jump="check">Run the free check</a>
+  </div></div>
+</section>
+
+<!-- AUDIT -->
+<section data-view="audit" hidden><div class="band"><div class="wrap">
+  <ol class="steps" aria-label="Your progress"></ol>
+  <h1 tabindex="-1">Checking <span class="v-biz"></span> right now</h1>
+  <p class="lede" id="a-status">Asking the AI assistants what your customers ask.</p>
+  <div class="prog" role="progressbar" aria-label="Audit progress" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0"><i id="a-bar"></i></div>
+  <p class="small" id="a-count" aria-live="polite">Question 0 of 15</p>
+  <div class="audit-grid">
+    <div><div class="feed" id="feed"></div>
+      <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" id="to-report" href="#report" hidden>See my report</a><button class="btn quiet" id="skip" type="button">Skip to the report</button></div>
+      <p class="sample">Prototype: answers are sample data generated in your browser. No AI was contacted.</p></div>
+    <aside class="card tip" aria-live="polite"><b>Did you know?</b><p id="tip"></p></aside>
+  </div>
+</div></div></section>
+
+<!-- REPORT -->
+<section data-view="report" hidden><div class="band"><div class="wrap" id="rep" data-lang="en">
+  <ol class="steps" aria-label="Your progress"></ol>
+  <div style="display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap">
+    <p class="small">AI visibility report · <span class="v-biz"></span>, <span class="v-city"></span> · Sample data</p>
+    <div class="lang" role="group" aria-label="Report language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="hi" aria-pressed="false">हिंदी</button></div>
+  </div>
+  <h1 tabindex="-1" style="margin-top:16px"><span class="en">Where you stand</span><span class="hi">आप कहाँ खड़े हैं</span></h1>
+  <div class="score">
+    <div><div class="big">3<small> of 15</small></div>
+      <p class="en" style="font-size:18px;margin-top:8px">AI named you in 3 of 15 customer questions. Your top competitor was named in 11.</p>
+      <p class="hi" style="font-size:18px;margin-top:8px">15 में से 3 सवालों में AI ने आपका नाम लिया। आपके सबसे बड़े प्रतियोगी का नाम 11 में आया।</p>
+      <p class="small" style="margin-top:8px">Expect this to move by 1 to 2 between checks; AI answers vary.</p></div>
+    <div class="bars" id="bars" aria-label="Times named out of 15"></div>
+  </div>
+  <div class="part"><h2><span class="en">Why AI skips you</span><span class="hi">AI आपको क्यों छोड़ देता है</span></h2>
+    <p class="lede">These are the places the AI answers drew on. Where competitors show up and you don't, AI has nothing to quote about you.</p>
+    <div class="srcs" id="srcs"></div></div>
+  <div class="part"><h2><span class="en">What to do next</span><span class="hi">आगे क्या करें</span></h2>
+    <p class="lede">Your three highest-impact fixes, in order. Each has free steps you can follow yourself.</p>
+    <div id="fixes"></div></div>
+  <div class="card gate">
+    <div><h3>Get the full report</h3><p class="small" style="margin-top:6px">All 15 AI answers with screenshots, 12 fixes, and a check again in 30 days. Free.</p></div>
+    <div><form id="gate" novalidate><label for="email" style="width:100%">Email or WhatsApp number</label><input id="email" autocomplete="email" placeholder="you@business.in"><button class="btn" type="submit">Send it</button></form><p class="ok-msg" id="gate-ok" hidden>Prototype: nothing was sent. In the real product the report arrives in 2 to 5 minutes.</p></div>
+  </div>
+  <div style="margin-top:32px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#plans">See how we can help</a><a class="btn sec" href="#home">Check another business</a></div>
+</div></div></section>
+
+<!-- PLANS -->
+<section data-view="plans" hidden><div class="band"><div class="wrap">
+  <ol class="steps" aria-label="Your progress"></ol>
+  <h1 tabindex="-1">Pick how much you want us to do</h1>
+  <p class="lede">Same evidence and honesty on every plan. Prices are in rupees, monthly, cancel anytime.</p>
+  <div class="plans">
+    <div class="card plan"><h3>Do it yourself</h3><div class="price">₹0</div><p class="small">For owners who like to get their hands dirty.</p><ul><li>Free check and report</li><li>Step-by-step fix guides</li><li>Re-check every 30 days</li></ul><div class="tl"><div><b>Today</b><span>Your report and top 3 fixes</span></div><div><b>Day 30</b><span>Re-check to see what moved</span></div></div><a class="btn sec" href="#report">Back to my report</a></div>
+    <div class="card plan"><h3>Track it</h3><div class="price">₹1,999<span> /month</span></div><p class="draft">Draft price</p><ul><li>50 questions across 4 AI assistants</li><li>Weekly tracking against 3 competitors</li><li>Alerts when AI gets your facts wrong</li></ul><div class="tl"><div><b>Week 1</b><span>Baseline of all 50 answers</span></div><div><b>Week 4</b><span>First trend report on WhatsApp</span></div></div><a class="btn sec" href="#onboarding" data-plan="Track it">Start tracking</a></div>
+    <div class="card plan feat"><h3>Done for you</h3><div class="price">₹15,000<span> /month</span></div><p class="draft">Draft price</p><ul><li>Everything in Track it</li><li>We fix your listings, profile, pages and schema</li><li>Review and citation building, no fakes</li><li>Weekly before and after screenshots</li><li>A named strategist on WhatsApp</li></ul><div class="tl"><div><b>Week 1</b><span>Baseline and fix plan</span></div><div><b>Week 4</b><span>First fixes live, first changes visible</span></div><div><b>Day 90</b><span>Results review. No movement means next month free</span></div></div><a class="btn" href="#onboarding" data-plan="Done for you">Start Done for you</a></div>
+  </div>
+  <p class="small" style="margin-top:20px">Not sure? <a href="#onboarding" data-plan="Done for you">Talk to a human on WhatsApp</a>; we reply within 4 working hours.</p>
+</div></div></section>
+
+<!-- ONBOARDING -->
+<section data-view="onboarding" hidden><div class="band"><div class="wrap">
+  <ol class="steps" aria-label="Your progress"></ol>
+  <h1 tabindex="-1">Welcome aboard. Here's exactly what happens next.</h1>
+  <p class="lede">Plan: <b id="ob-plan">Done for you</b>. You'll always know where you are, like tracking a delivery.</p>
+  <ol class="road" aria-label="Your 90-day roadmap">
+    <li class="done"><span class="d">Day 1</span><h3>Kick-off</h3><p class="small">15-minute form, WhatsApp group with your strategist, baseline of all answers.</p></li>
+    <li class="now"><span class="d">Day 7</span><h3>Fix plan</h3><p class="small">We show you what we'll change and why, before touching anything.</p><span class="here">You are here</span></li>
+    <li><span class="d">Day 30</span><h3>First results</h3><p class="small">Fixes live. First re-check with before and after screenshots.</p></li>
+    <li><span class="d">Day 90</span><h3>Results review</h3><p class="small">Answers, enquiries and calls versus Day 1. Honest about what didn't move.</p></li>
+  </ol>
+  <div class="ob">
+    <div class="card chat" aria-label="Sample weekly WhatsApp update">
+      <p class="small">Sample weekly update on WhatsApp</p>
+      <div class="bubble"><b>Week 6 update for <span class="v-biz"></span></b><ul><li>Added your services and 8 FAQs to your Google Business Profile</li><li>Listed you on 2 directories AI often cites</li><li>12 new genuine reviews this week (you asked, we didn't write them)</li></ul><b>What AI says now:</b> named in 6 to 8 of 15 questions (was 3).<br><span class="small">Screenshots attached · Next: your FAQ page</span></div>
+    </div>
+    <div class="card" style="padding:24px;display:grid;gap:16px">
+      <div class="who"><span class="av">?</span><div><b>Your named strategist</b><p class="small">Assigned at signup. One person, not a ticket queue.</p></div></div>
+      <p>Questions anytime on WhatsApp. We reply within 4 working hours, Monday to Saturday.</p>
+      <p class="small">Prototype: no account was created and no payment was taken.</p>
+      <a class="btn sec" href="#home">Back to the start</a>
+    </div>
+  </div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap"><span class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="var(--acc)" stroke="none"/><path stroke="var(--acc)" d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>NaamRoshan</span><span class="small">Get named by AI · Prototype with sample data · prices to be decided</span><a href="#home" data-jump="promise">Our promise</a></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const st={biz:'Sharma Interiors',city:'Pune',cat:'interior designer'};
+try{Object.assign(st,JSON.parse(sessionStorage.getItem('aeo-st')||'{}'))}catch(e){}
+const C=['Aangan & Co.','Kraft & Kin','Nestwell'];
+const Q=[
+['ChatGPT','Who is the best {cat} in {city}?','no','Well-reviewed options include {c0}, {c1} and {c2}.'],
+['Gemini','Affordable {cat} in {city}','no','Budget-friendly picks: {c2} and {c1}, both with clear starting prices.'],
+['Perplexity','{cat} in {city} with good reviews','yes','{c0} (4.8★), {biz} (4.6★) and {c1} have strong recent reviews.'],
+['Google AI','{city} mein achha {cat} kaun hai?','no','{city} mein {c0} aur {c1} kaafi popular hain.'],
+['ChatGPT','Is {biz} a good {cat}?','partly','{biz} appears to offer services in {city}, but I found little recent information. One listing shows an old phone number.'],
+['Gemini','Best {cat} for first-time customers in {city}','no','{c2} is often recommended for first-timers, followed by {c0}.'],
+['Perplexity','Top rated {cat} near me in {city}','no','Top-rated nearby: {c0}, {c1}.'],
+['Google AI','How much does a {cat} cost in {city}?','no','Prices vary widely. {c1} publishes its starting prices online.'],
+['ChatGPT','Most experienced {cat} in {city}','no','{c0} has been around longest and is widely reviewed.'],
+['Gemini','{cat} in {city} who finishes on time','no','Reviews often praise {c1} for timelines.'],
+['Perplexity','Compare {c0} and {biz}','yes','{c0} has more reviews and press. {biz} has good ratings but a thinner online presence.'],
+['Google AI','Trusted {cat} in {city}','no','{c0}, {c2} and {c1} are frequently recommended.'],
+['ChatGPT','{cat} in {city} with photos of past work','no','{c1} and {c0} show lots of past work online.'],
+['Gemini','Hire a {cat} in {city} this month','no','Consider {c0} or {c2}; both respond to enquiries quickly.'],
+['Perplexity','{city} {cat} recommendations from Reddit','no','Local Reddit threads mention {c0} and {c2} most often.']];
+const TIPS=['AI assistants rarely give the same answer twice, which is why we ask 15 questions instead of one.','Reviews that mention specific work ("modular kitchen", "2BHK") are quoted by AI far more than "great service!".','AI often trusts directories and Reddit threads more than a business\'s own website.','A complete Google Business Profile with services and FAQs feeds Google\'s AI answers directly.','Hinglish questions are common in India, and many tools never test them.'];
+const fill=(t,hl)=>{let s=esc(t).replace(/\{city\}/g,esc(st.city)).replace(/\{cat\}/g,esc(st.cat));C.forEach((c,i)=>s=s.replace(new RegExp('\\{c'+i+'\\}','g'),esc(c)));return s.replace(/\{biz\}/g,hl?'<mark>'+esc(st.biz)+'</mark>':esc(st.biz))};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const CH={no:['no','i-x','Not mentioned'],yes:['yes','i-check','Mentioned'],partly:['partly','i-dot','Mentioned, outdated facts']};
+const card=([e,q,m,a])=>{const c=CH[m];return `<article class="card ans"><div class="top"><span class="eng"><i></i>${e}</span><span class="chip ${c[0]}"><svg width="14" height="14"><use href="#${c[1]}"/></svg>${c[2]}</span></div><div class="q">“${cap(fill(q))}”</div><div class="a">${fill(a,true)}</div></article>`};
+const FLOW=[['audit','Check'],['report','Report'],['plans','Choose a plan'],['onboarding','Get started']];
+const steps=v=>{const i=FLOW.findIndex(f=>f[0]===v);$$('.steps').forEach(o=>o.innerHTML=FLOW.map((f,j)=>`<li class="${j<i?'done':j===i?'now':''}" ${j===i?'aria-current="step"':''}><svg width="16" height="16"><use href="#${j<i?'i-check':'i-dot'}"/></svg>${f[1]}</li>`).join(''))};
+const names=()=>{$$('.v-biz').forEach(e=>e.textContent=st.biz);$$('.v-city').forEach(e=>e.textContent=st.city)};
+let timer=null,n=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tick=()=>{if(n>=Q.length)return done();$('#feed').insertAdjacentHTML('afterbegin',card(Q[n]));n++;$('#a-bar').style.width=(n/Q.length*100)+'%';$('.prog').setAttribute('aria-valuenow',n);$('#a-count').textContent=`Question ${n} of ${Q.length} · ${Q[n-1][0]}`;$('#tip').textContent=TIPS[Math.floor((n-1)/3)%TIPS.length];timer=setTimeout(tick,reduce?0:750)};
+const done=()=>{clearTimeout(timer);$('#a-status').textContent='Done. All 15 answers are below, newest first.';$('#to-report').hidden=false;$('#skip').hidden=true;$('#to-report').focus()};
+const startAudit=()=>{clearTimeout(timer);n=0;$('#feed').innerHTML='';$('#to-report').hidden=true;$('#skip').hidden=false;$('#a-status').textContent='Asking the AI assistants what your customers ask.';tick()};
+$('#skip').onclick=()=>{clearTimeout(timer);while(n<Q.length){$('#feed').insertAdjacentHTML('afterbegin',card(Q[n]));n++}$('#a-bar').style.width='100%';$('#a-count').textContent=`Question ${n} of ${Q.length}`;done()};
+const report=()=>{
+  const rows=[[st.biz,3,true],[C[0],11],[C[1],8],[C[2],6]];
+  $('#bars').innerHTML=rows.map(([nm,v,you])=>`<div class="bar ${you?'you':''}"><span>${esc(nm)}${you?' (you)':''}</span><div class="t"><i style="width:${v/15*100}%"></i></div><span class="v">${v} / 15</span></div>`).join('')+'<p class="small">Competitor names are sample data.</p>';
+  const S=[['Google Business Profile','partly','Yours exists but lists no services, no FAQs and an old phone number. Google\'s AI reads this first.'],['Google reviews','partly','You have 38 reviews. Aangan & Co. has 210, many naming specific work.'],['Industry directories','no','Competitors are listed on 2 directories AI quoted 6 times. You are on neither.'],['Reddit and forums','no','Two local threads recommend competitors. Nobody has mentioned you yet.'],['Your website','partly','No page answers common questions like prices or timelines.']];
+  $('#srcs').innerHTML=S.map(([h,m,t])=>{const c=CH[m];return `<div class="card src"><div class="h">${h}<span class="chip ${c[0]}">${m==='no'?'Missing':'Weak'}</span></div><p class="small">${esc(t)}</p></div>`}).join('');
+  const F=[['Complete your Google Business Profile','Low effort','High impact','About 1 hour',['Add every service you offer, with a short description.','Add 8 to 10 questions and answers customers ask you.','Fix your phone number and add 20 recent project photos.']],['Ask happy clients for specific reviews','Medium effort','High impact','Ongoing',['Send a WhatsApp message after each handover with your review link.','Ask them to mention the specific work you did for them.','Reply to every review within a week.']],['Add a "Prices and timelines" page','Medium effort','Medium impact','About half a day',['Answer typical prices, timelines and what\'s included, in plain words.','Add FAQ markup so search engines and AI can read it.','Link it from your Google profile.']]];
+  $('#fixes').innerHTML=F.map(([t,e,i,time,s],k)=>`<article class="card fix"><h3>${k+1}. ${t}</h3><div class="meta"><span class="pill">${e}</span><span class="pill">${i}</span><span class="pill">${time}</span></div><details><summary>Show the free steps</summary><ol>${s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details></article>`).join('');
+};
+$$('.lang button').forEach(b=>b.onclick=()=>{$('#rep').dataset.lang=b.dataset.l;$$('.lang button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('#check').addEventListener('submit',e=>{e.preventDefault();const v=id=>$('#'+id).value.trim();const bad=['biz','city','cat'].find(id=>!v(id));if(bad){$('#'+bad).focus();$('#'+bad).setAttribute('aria-invalid','true');return}
+  Object.assign(st,{biz:v('biz'),city:v('city'),cat:v('cat').toLowerCase()});try{sessionStorage.setItem('aeo-st',JSON.stringify(st))}catch(_){}location.hash='audit'});
+$('#gate').addEventListener('submit',e=>{e.preventDefault();if(!$('#email').value.trim()){$('#email').focus();return}$('#gate-ok').hidden=false});
+$$('[data-plan]').forEach(a=>a.addEventListener('click',()=>{$('#ob-plan').textContent=a.dataset.plan}));
+let jump=null;$$('[data-jump]').forEach(a=>a.addEventListener('click',e=>{jump=a.dataset.jump;if(location.hash==='#home'||!location.hash){e.preventDefault();go()}}));
+const VIEWS=['home','audit','report','plans','onboarding'];
+const go=()=>{const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+  $$('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);names();if(v!=='home')steps(v);
+  if(v==='audit')startAudit();else clearTimeout(timer);if(v==='report')report();
+  if(v==='home'&&jump){const t=document.getElementById(jump);jump=null;setTimeout(()=>{t.scrollIntoView({behavior:reduce?'auto':'smooth'});const f=t.querySelector('input')||t;if(f.tabIndex<0&&f===t)t.tabIndex=-1;f.focus({preventScroll:true})},0)}
+  else{scrollTo(0,0);const h=$(`[data-view="${v}"] h1`);if(h&&location.hash)h.focus({preventScroll:true})}};
+addEventListener('hashchange',go);go();
+}
+</script>
+</body>
+</html>
